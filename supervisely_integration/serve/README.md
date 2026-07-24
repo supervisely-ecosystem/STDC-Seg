@@ -46,17 +46,12 @@ not supported.
 | STDC2-Seg50 | STDCNet1446 | Cityscapes | 1024 × 512 |
 | STDC2-Seg75 | STDCNet1446 | Cityscapes | 1536 × 768 |
 
-The `input_size` arrays in
-[`supervisely_integration/models.json`](../models.json) use `[width, height]`
-order.
-
 ## How to Run
 
 1. Run **Serve STDC-Seg** from the Supervisely Ecosystem.
-2. Open the **Publicly available models** tab.
-3. Select a pretrained model.
-4. Select a device.
-5. Click **Serve** and wait for deployment to finish.
+2. Select a pretrained model.
+3. Select a device.
+4. Click **Serve** and wait for deployment to finish.
 
 After deployment, the application displays the selected backbone, input size,
 inference settings, and the 19 Cityscapes output classes. The running session
@@ -93,7 +88,7 @@ An external model configuration must define:
 `SEG_COLORS` is optional. When omitted, the application generates a color
 palette automatically.
 
-Example configuration for the pretrained STDC2-Seg75 Cityscapes checkpoint:
+Example configuration for STDC-Seg checkpoint:
 
 ```yaml
 NET_INP_WIDTH: 1536
@@ -142,11 +137,8 @@ SEG_COLORS:
   18: [119, 11, 32]
 ```
 
-The default Cityscapes configuration is available in
-[`supervisely_integration/model_config.yaml`](../model_config.yaml).
-
-Class names and colors are serving metadata; standard STDC-Seg checkpoints only
-contain model parameters and the number of output channels. The application
+Class names and colors are serving metadata, standard STDC-Seg checkpoints only
+contain model parameters and the number of output channels. Application
 creates a Supervisely `ProjectMeta` from the YAML configuration during
 deployment.
 
